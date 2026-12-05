@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --alabaster: #F4F3EE;
+  --ink: #111214;
+  --hairline: #D6D4CC;
+  --obsidian: #0C0D10;
+  --vermilion: #FF3B00;
+  --cobalt: #0057FF;
+  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--alabaster);
+  color: var(--ink);
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Architectural Display Typography */
+.display-tight {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+.mono-label {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slide Viewport & Transitions */
+.deck-stage {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - 56px);
+  height: calc(100dvh - 56px);
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: clamp(20px, 3.2vw, 48px) clamp(20px, 4vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.65s var(--ease-arch), transform 0.75s var(--ease-arch), visibility 0.65s;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transform: translateY(0);
+  z-index: 10;
+}
+
+/* Masked Architectural Text Reveals */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.reveal-item {
+  display: block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 0.85s var(--ease-arch), opacity 0.65s var(--ease-arch);
+}
+
+.slide.active .reveal-item {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.delay-1 { transition-delay: 0.06s; }
+.delay-2 { transition-delay: 0.14s; }
+.delay-3 { transition-delay: 0.22s; }
+.delay-4 { transition-delay: 0.30s; }
+.delay-5 { transition-delay: 0.38s; }
+
+/* Fade-in Stagger for Cards & Diagrams */
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-arch), transform 0.75s var(--ease-arch);
+}
+
+.slide.active .fade-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Swiss Hairline Grid Utilities */
+.hairline-t { border-top: 1px solid var(--hairline); }
+.hairline-b { border-bottom: 1px solid var(--hairline); }
+.hairline-l { border-left: 1px solid var(--hairline); }
+.hairline-r { border-right: 1px solid var(--hairline); }
+.hairline-all { border: 1px solid var(--hairline); }
+
+/* Interactive Pill & Button Precision */
+.arch-btn {
+  transition: background-color 0.25s var(--ease-arch), color 0.25s var(--ease-arch), border-color 0.25s var(--ease-arch), transform 0.2s var(--ease-arch);
+}
+.arch-btn:active {
+  transform: scale(0.98);
+}
+
+/* Slide Jump Dot Tooltip */
+.nav-dot-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+.nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #B8B6AE;
+  transition: all 0.35s var(--ease-arch);
+}
+.nav-dot-wrap.active .nav-dot {
+  width: 22px;
+  background-color: var(--ink);
+}
+.nav-dot-wrap:hover .nav-dot {
+  background-color: var(--vermilion);
+}
+.nav-tooltip {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--ink);
+  color: var(--alabaster);
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-arch);
+  z-index: 50;
+}
+.nav-dot-wrap:hover .nav-tooltip,
+.nav-dot-wrap:focus-visible .nav-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Animated SVG Optical Pulse */
+@keyframes dashFlow {
+  to { stroke-dashoffset: -40; }
+}
+.flow-line {
+  stroke-dasharray: 6 14;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+/* Slide 4 Module Active Glow */
+.unit-module {
+  transition: all 0.3s var(--ease-arch);
+  cursor: pointer;
+}
+.unit-module:hover {
+  border-color: rgba(255, 59, 0, 0.7);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.unit-module.selected {
+  border-color: var(--vermilion);
+  background-color: rgba(255, 59, 0, 0.12);
+  box-shadow: 0 0 0 1px var(--vermilion);
+}
+
+/* Slide 5 Architecture Node */
+.arch-node {
+  transition: all 0.3s var(--ease-arch);
+  cursor: pointer;
+}
+.arch-node:not(.bg-ink):hover, .arch-node:not(.bg-ink).active-node {
+  border-color: var(--ink);
+  background-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Slide 7 Use Case Card */
+.usecase-card {
+  transition: background-color 0.35s var(--ease-arch), border-color 0.35s var(--ease-arch);
+}
+.usecase-card:hover {
+  background-color: #FFFFFF;
+}
+
+/* Keep panels and their text scrollable on short and narrow screens. */
+.slide > * {
+  flex-shrink: 0;
+}
+
+.slide > .flex-1 {
+  flex-basis: auto;
+}
+
+.deck-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.deck-footer {
+  white-space: nowrap;
+}
+
+.unit-module {
+  width: 100%;
+  text-align: left;
+}
+
+.arch-node {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.arch-node.bg-ink:hover,
+.arch-node.bg-ink.active-node {
+  border-color: var(--vermilion);
+  transform: translateY(-2px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+@media (max-width: 420px) {
+  .deck-footer {
+    padding-inline: 0.625rem;
+  }
+
+  .deck-footer #navDots {
+    gap: 0;
+  }
+
+  .deck-footer #slideCounter {
+    letter-spacing: 0.04em;
+  }
+
+  .nav-dot-wrap {
+    padding-inline: 3px;
+  }
+
+  .nav-dot-wrap.active .nav-dot {
+    width: 14px;
+  }
+
+  .deck-footer button:not(.nav-dot-wrap) {
+    padding-inline: 0.375rem;
+  }
+
+  .cover-fiber-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

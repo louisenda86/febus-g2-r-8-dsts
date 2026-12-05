@@ -1,0 +1,10 @@
+{
+  "name": "febus-g2-r-8-dsts",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./styles.input.css -o ./docs/styles.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

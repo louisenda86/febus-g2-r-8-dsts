@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEBUS G2-R-8 — DSTS for CCS Well Integrity | Client A</title>
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Editorial), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <meta name="description" content="Explore distributed strain and temperature sensing for CCS well integrity in this interactive eight-slide presentation and Well B1 simulation." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./deck.js" defer></script>
+</head>
+<body class="select-none">
+
+  <!-- MAIN PRESENTATION STAGE -->
+  <main id="deckStage" class="deck-stage">
+
+    <!-- =====================================================================
+         SLIDE 01 — COVER / TITLE
+    ====================================================================== -->
+    <section class="slide active" data-title="01 / Cover">
+      <!-- Top Editorial Header -->
+      <div class="flex items-center justify-between hairline-b pb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-vermilion inline-block"></span>
+          <span class="mono-label text-ink font-medium">FEBUS OPTICS / TECHNICAL DOSSIER</span>
+        </div>
+        <span class="mono-label text-muted">CCS WELL INTEGRITY &amp; MMV</span>
+      </div>
+
+      <!-- Asymmetric Swiss Grid Centerpiece -->
+      <div class="my-auto py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-9">
+          <span class="reveal-mask mb-3">
+            <span class="reveal-item delay-1 mono-label text-vermilion font-semibold">
+              DISTRIBUTED STRAIN &amp; TEMPERATURE SENSING (DSTS)
+            </span>
+          </span>
+          <h1 class="display-tight text-[clamp(3.2rem,8.5vw,7.4rem)] font-bold text-ink">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">FEBUS G2-R-8</span>
+            </span>
+          </h1>
+          <div class="mt-5 max-w-2xl">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-3 font-display text-[clamp(1.25rem,2.4vw,2rem)] leading-tight text-ink/85 font-normal">
+                Distributed Strain &amp; Temperature Sensing for CCS Well Integrity.
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col justify-end lg:border-l lg:border-hairline lg:pl-6 fade-up delay-4">
+          <p class="text-sm text-muted leading-relaxed">
+            Simultaneous, unambiguous thermal and mechanical strain profiling along 3,000 m of passive single-mode optical fiber—engineered for multi-decade CO<sub>2</sub> storage verification.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kinetic Minimalist Optical Fiber Pulse Line -->
+      <div class="w-full py-2 fade-up delay-4">
+        <div class="flex items-center justify-between mono-label text-[10px] text-muted mb-1.5">
+          <span>SURFACE INTERROGATOR [0 m]</span>
+          <span class="text-vermilion cover-fiber-label">BRILLOUIN OPTICAL PULSE — SINGLE-ENDED SMF</span>
+          <span>WELL B1 TD [3,000 m]</span>
+        </div>
+        <div class="w-full h-10 bg-obsidian rounded-md overflow-hidden relative border border-ink/10">
+          <canvas id="coverFiberCanvas" aria-hidden="true" class="deck-canvas w-full h-full block"></canvas>
+        </div>
+      </div>
+
+      <!-- Metadata Footer -->
+      <div class="hairline-t pt-3 flex flex-wrap items-center justify-between gap-2 mono-label text-[11px] text-ink">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span><span class="text-muted">PREPARED FOR:</span> CLIENT A</span>
+          <span class="text-hairline">|</span>
+          <span><span class="text-muted">CASE MODEL:</span> WELL B1</span>
+          <span class="text-hairline">|</span>
+          <span><span class="text-muted">SYSTEM:</span> STRICTLY DSTS (SMF SINGLE-ENDED)</span>
+        </div>
+        <span class="text-muted">PRESS → OR SPACE TO ADVANCE</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 02 — EXECUTIVE THESIS ("THE DOUBT-REMOVAL BREAKTHROUGH")
+    ====================================================================== -->
+    <section class="slide" inert data-title="02 / Executive Thesis">
+      <div class="flex items-end justify-between hairline-b pb-4">
+        <div>
+          <span class="reveal-mask">
+            <span class="reveal-item delay-1 mono-label text-vermilion">02 / EXECUTIVE THESIS</span>
+          </span>
+          <h2 class="display-tight text-[clamp(1.8rem,3.6vw,3.1rem)] font-bold mt-1">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">The Doubt-Removal Breakthrough</span>
+            </span>
+          </h2>
+        </div>
+        <p class="hidden md:block text-xs text-muted max-w-xs text-right leading-relaxed fade-up delay-3">
+          In CO<sub>2</sub> injection wells, cold fluid cools the wellbore while pressure induces stress. The G2-R-8 separates both phenomena simultaneously.
+        </p>
+      </div>
+
+      <!-- 2x2 Architectural Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 flex-1 my-5 border-t border-l border-hairline">
+        <!-- Cell 01 -->
+        <div class="p-6 lg:p-8 border-r border-b border-hairline flex flex-col justify-between bg-alabaster hover:bg-white transition-colors duration-300 fade-up delay-1">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-5xl lg:text-6xl font-bold tracking-tighter text-ink tabular-nums">01</span>
+            <span class="mono-label px-2.5 py-1 rounded bg-vermilion/10 text-vermilion font-medium">CORE ADVANTAGE</span>
+          </div>
+          <div class="mt-6">
+            <h3 class="mono-label text-ink font-semibold text-xs mb-2">01 / SIMULTANEOUS T+S</h3>
+            <p class="text-sm lg:text-base text-ink/80 leading-relaxed">
+              Independently discriminates <strong>Temperature</strong> and <strong>Mechanical Strain</strong> on a single single-mode fiber, eliminating cross-sensitivity ambiguity during cold CO<sub>2</sub> injection.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cell 02 -->
+        <div class="p-6 lg:p-8 border-r border-b border-hairline flex flex-col justify-between bg-alabaster hover:bg-white transition-colors duration-300 fade-up delay-2">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-5xl lg:text-6xl font-bold tracking-tighter text-ink tabular-nums">02</span>
+            <span class="mono-label px-2.5 py-1 rounded bg-cobalt/10 text-cobalt font-medium">OPTICAL TOPOLOGY</span>
+          </div>
+          <div class="mt-6">
+            <h3 class="mono-label text-ink font-semibold text-xs mb-2">02 / SINGLE-ENDED SMF</h3>
+            <p class="text-sm lg:text-base text-ink/80 leading-relaxed">
+              Operates on standard <strong>Single-Mode Fiber (SMF)</strong> requiring only one-end access from surface—no downhole turnaround splice or return loop needed.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cell 03 -->
+        <div class="p-6 lg:p-8 border-r border-b border-hairline flex flex-col justify-between bg-alabaster hover:bg-white transition-colors duration-300 fade-up delay-3">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-5xl lg:text-6xl font-bold tracking-tighter text-ink tabular-nums">03</span>
+            <span class="mono-label px-2.5 py-1 rounded bg-ink/5 text-ink font-medium">FIELD CAPEX</span>
+          </div>
+          <div class="mt-6">
+            <h3 class="mono-label text-ink font-semibold text-xs mb-2">03 / 8-CHANNEL SCALABILITY</h3>
+            <p class="text-sm lg:text-base text-ink/80 leading-relaxed">
+              One surface <strong>FEBUS G2-R-8</strong> rack unit monitors up to <strong>8 independent fibers</strong>—covering Well B1, neighboring injectors, or redundant lines from a single control room.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cell 04 -->
+        <div class="p-6 lg:p-8 border-r border-b border-hairline flex flex-col justify-between bg-alabaster hover:bg-white transition-colors duration-300 fade-up delay-4">
+          <div class="flex items-start justify-between">
+            <span class="font-display text-5xl lg:text-6xl font-bold tracking-tighter text-ink tabular-nums">04</span>
+            <span class="mono-label px-2.5 py-1 rounded bg-ink/5 text-ink font-medium">MULTI-DECADE MMV</span>
+          </div>
+          <div class="mt-6">
+            <h3 class="mono-label text-ink font-semibold text-xs mb-2">04 / ZERO DOWNHOLE ELECTRONICS</h3>
+            <p class="text-sm lg:text-base text-ink/80 leading-relaxed">
+              100% passive glass fiber with no downhole power, batteries, or moving parts. Intrinsically safe for hazardous zones and engineered for multi-decade CCS storage integrity.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mono-label text-[10px] text-muted">
+        <span>FEBUS G2-R-8 / CLIENT A</span>
+        <span>BRILLOUIN OPTICAL TIME-DOMAIN REFLECTOMETRY</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 03 — HOW IT WORKS ("FOR DUMMIES" KINETIC DIAGRAM)
+    ====================================================================== -->
+    <section class="slide" inert data-title="03 / How It Works">
+      <div class="flex flex-wrap items-end justify-between gap-4 hairline-b pb-3">
+        <div>
+          <span class="reveal-mask">
+            <span class="reveal-item delay-1 mono-label text-vermilion">03 / PHYSICAL PRINCIPLE — SIMPLIFIED</span>
+          </span>
+          <h2 class="display-tight text-[clamp(1.7rem,3.4vw,2.8rem)] font-bold mt-1">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">3,000 Virtual Sensors in One Glass Thread</span>
+            </span>
+          </h2>
+        </div>
+
+        <!-- Interactive Controls -->
+        <div class="flex items-center gap-2 fade-up delay-3">
+          <button id="firePulseBtn" class="arch-btn px-4 py-2 rounded-md bg-vermilion text-white mono-label font-semibold hover:bg-ink cursor-pointer">
+            ● FIRE LASER PULSE
+          </button>
+          <button id="autoPulseBtn" class="arch-btn px-3.5 py-2 rounded-md border border-ink bg-ink text-alabaster mono-label cursor-pointer">
+            AUTO-PULSE: ON
+          </button>
+        </div>
+      </div>
+
+      <!-- Dark Obsidian Visual Stage -->
+      <div class="flex-1 my-4 bg-obsidian rounded-xl p-4 lg:p-6 flex flex-col justify-between relative overflow-hidden border border-ink/20 fade-up delay-2">
+        <!-- Top Telemetry Readout Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pb-3 border-b border-white/10">
+          <div>
+            <div class="mono-label text-[10px] text-white/45">ANALOGY</div>
+            <div class="text-xs text-white/90 mt-0.5 font-medium">Optical Flashlight Echo</div>
+          </div>
+          <div>
+            <div class="mono-label text-[10px] text-white/45">VIRTUAL SENSORS (WELL B1)</div>
+            <div class="font-mono text-sm text-white font-semibold tabular-nums mt-0.5">3,000 pts <span class="text-white/45 text-xs">@ 1 m res</span></div>
+          </div>
+          <div>
+            <div class="mono-label text-[10px] text-cobalt">DECODED TEMPERATURE</div>
+            <div id="s3TempReadout" class="font-mono text-sm text-cobalt font-semibold tabular-nums mt-0.5">24.8 °C</div>
+          </div>
+          <div>
+            <div class="mono-label text-[10px] text-vermilion">DECODED STRAIN</div>
+            <div id="s3StrainReadout" class="font-mono text-sm text-vermilion font-semibold tabular-nums mt-0.5">+12 µε</div>
+          </div>
+        </div>
+
+        <!-- Live 60fps Canvas -->
+        <div class="flex-1 min-h-[210px] relative my-2">
+          <canvas id="dummiesCanvas" aria-hidden="true" class="deck-canvas w-full h-full block"></canvas>
+        </div>
+
+        <!-- Bottom 3-Step Legend -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-white/10 text-xs">
+          <div class="flex items-start gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-vermilion mt-1 shrink-0"></span>
+            <p class="text-white/75 leading-relaxed">
+              <strong class="text-white">1. Laser Pulse In:</strong> The G2-R-8 fires a brief vermilion laser pulse down the passive single-mode glass fiber inside Well B1.
+            </p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cobalt mt-1 shrink-0"></span>
+            <p class="text-white/75 leading-relaxed">
+              <strong class="text-white">2. Brillouin Echo Back:</strong> Every 1 meter of glass naturally reflects a faint light echo whose frequency &amp; amplitude shift with heat and stretch.
+            </p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-white mt-1 shrink-0"></span>
+            <p class="text-white/75 leading-relaxed">
+              <strong class="text-white">3. Dual Decoding:</strong> Timing pinpoints exact depth (0–3,000 m), while spectral decoding outputs live <strong>°C</strong> and <strong>µε</strong> simultaneously.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mono-label text-[10px] text-muted">
+        <span>SINGLE-ENDED CONNECTION — NO RETURN LOOP</span>
+        <span>CLICK "FIRE LASER PULSE" TO TRIGGER MANUAL INTERROGATION</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 04 — INSIDE THE UNIT (FEBUS G2-R-8 INTERROGATOR BLOCK DIAGRAM)
+    ====================================================================== -->
+    <section class="slide" inert data-title="04 / Inside the Unit">
+      <div class="flex flex-wrap items-end justify-between gap-3 hairline-b pb-3">
+        <div>
+          <span class="reveal-mask">
+            <span class="reveal-item delay-1 mono-label text-vermilion">04 / HARDWARE ARCHITECTURE</span>
+          </span>
+          <h2 class="display-tight text-[clamp(1.7rem,3.4vw,2.8rem)] font-bold mt-1">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">Inside the FEBUS G2-R-8 Unit</span>
+            </span>
+          </h2>
+        </div>
+        <span class="mono-label text-muted fade-up delay-3">CLICK ANY MODULE OR SWITCH CHANNEL (CH 1–8)</span>
+      </div>
+
+      <!-- Dark Obsidian Rack Chassis Diagram -->
+      <div class="flex-1 my-4 bg-obsidian rounded-xl p-5 lg:p-6 flex flex-col justify-between text-white border border-ink/20 fade-up delay-2">
+        <!-- Chassis Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="mono-label text-white/90">19" RACK-MOUNTED INTERROGATOR CHASSIS</span>
+          </div>
+          <span id="activeChannelBadge" role="status" class="mono-label text-vermilion">ACTIVE OPTICAL PATH: CH 1 — WELL B1 PRIMARY</span>
+        </div>
+
+        <!-- Interactive Optical Pipeline Grid -->
+        <div class="my-auto py-4">
+          <!-- Top Row: Transmit & Switch -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <button type="button" class="unit-module selected rounded-lg border border-white/15 bg-white/[0.02] p-4" data-mod="laser">
+              <span class="block mono-label text-[10px] text-vermilion mb-1">01 / EMITTER</span>
+              <span class="block font-display font-semibold text-base">Laser Pulse Source</span>
+              <span class="block text-xs text-white/55 mt-1">Narrow-linewidth coherent optical source</span>
+            </button>
+
+            <button type="button" class="unit-module rounded-lg border border-white/15 bg-white/[0.02] p-4" data-mod="modulator">
+              <span class="block mono-label text-[10px] text-white/50 mb-1">02 / CONDITIONING</span>
+              <span class="block font-display font-semibold text-base">Optical Modulator &amp; Amplifier</span>
+              <span class="block text-xs text-white/55 mt-1">Shapes &amp; boosts pulses for &gt;50 km reach</span>
+            </button>
+
+            <button type="button" class="unit-module rounded-lg border border-white/15 bg-white/[0.02] p-4" data-mod="switch">
+              <span class="block mono-label text-[10px] text-white/50 mb-1">03 / MULTIPLEXER</span>
+              <span class="block font-display font-semibold text-base">8-Channel Optical Switch</span>
+              <span class="block text-xs text-white/55 mt-1">Sequential interrogation across CH 1–8</span>
+            </button>
+          </div>
+
+          <!-- Animated Signal Flow Connector -->
+          <div class="my-3 flex items-center justify-between px-4">
+            <div class="h-px flex-1 bg-white/15 relative overflow-hidden">
+              <div class="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-vermilion to-transparent animate-[pulse_1.8s_infinite]"></div>
+            </div>
+            <span class="mono-label text-[10px] text-white/45 px-3">BRILLOUIN BACKSCATTER RETURN LOOP (INTERNAL CIRCULATOR)</span>
+            <div class="h-px flex-1 bg-white/15 relative overflow-hidden">
+              <div class="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-r from-transparent via-cobalt to-transparent animate-[pulse_1.8s_infinite]"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Receive, Separate, Output -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <button type="button" class="unit-module rounded-lg border border-white/15 bg-white/[0.02] p-4" data-mod="receiver">
+              <span class="block mono-label text-[10px] text-cobalt mb-1">04 / DETECTION</span>
+              <span class="block font-display font-semibold text-base">Brillouin Backscatter Receiver</span>
+              <span class="block text-xs text-white/55 mt-1">Captures faint spontaneous Brillouin echoes</span>
+            </button>
+
+            <button type="button" class="unit-module rounded-lg border border-white/15 bg-white/[0.02] p-4" data-mod="separator">
+              <span class="block mono-label text-[10px] text-cobalt mb-1">05 / DISCRIMINATION</span>
+              <span class="block font-display font-semibold text-base">T/S Frequency-Amplitude Separator</span>
+              <span class="block text-xs text-white/55 mt-1">Decouples °C and µε simultaneously</span>
+            </button>
+
+            <button type="button" class="unit-module rounded-lg border border-white/15 bg-white/[0.02] p-4" data-mod="processor">
+              <span class="block mono-label text-[10px] text-white/50 mb-1">06 / TELEMETRY</span>
+              <span class="block font-display font-semibold text-base">Onboard Processor &amp; SCADA/DCS</span>
+              <span class="block text-xs text-white/55 mt-1">FOWell analytics, alerts &amp; historian export</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Split: 8-Channel Switch Selector + Active Module Brief -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-4 border-t border-white/10 items-center">
+          <div class="lg:col-span-6">
+            <div class="mono-label text-[10px] text-white/45 mb-2">INTERACTIVE 8-CHANNEL OPTICAL SWITCH (SINGLE-ENDED SMF PORTS)</div>
+            <div id="channelGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="lg:col-span-6 bg-white/[0.04] border border-white/10 rounded-lg p-3.5">
+            <div id="modBriefTitle" class="mono-label text-vermilion text-[11px] font-semibold">01 / LASER PULSE SOURCE</div>
+            <p id="modBriefDesc" class="text-xs text-white/80 mt-1 leading-relaxed">
+              Generates ultra-stable, narrow-linewidth optical pulses tuned for standard single-mode fiber (SMF). High spectral purity is essential to resolve sub-megahertz Brillouin frequency shifts down to 0.1 °C and 2 µm/m.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mono-label text-[10px] text-muted">
+        <span>FEBUS G2-R-8 / INTEGRATED 8-PORT OPTICAL SWITCH</span>
+        <span>ZERO DOWNHOLE ELECTRONICS</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 05 — END-TO-END TECHNICAL ARCHITECTURE (SURFACE TO WELL B1)
+    ====================================================================== -->
+    <section class="slide" inert data-title="05 / End-to-End Architecture">
+      <div class="flex flex-wrap items-end justify-between gap-3 hairline-b pb-3">
+        <div>
+          <span class="reveal-mask">
+            <span class="reveal-item delay-1 mono-label text-vermilion">05 / SYSTEM TOPOLOGY</span>
+          </span>
+          <h2 class="display-tight text-[clamp(1.7rem,3.4vw,2.8rem)] font-bold mt-1">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">End-to-End Architecture: Control Room to Well B1</span>
+            </span>
+          </h2>
+        </div>
+
+        <!-- Deployment Toggle: Tubing-Clamped vs Behind-Casing -->
+        <div class="flex items-center gap-1.5 bg-ink/5 p-1 rounded-lg border border-hairline fade-up delay-3">
+          <button id="deployCasingBtn" class="arch-btn px-3 py-1.5 rounded-md bg-ink text-alabaster mono-label text-[10px] cursor-pointer">
+            BEHIND-CASING (CEMENTED)
+          </button>
+          <button id="deployTubingBtn" class="arch-btn px-3 py-1.5 rounded-md text-ink/70 hover:text-ink mono-label text-[10px] cursor-pointer">
+            TUBING-CLAMPED
+          </button>
+        </div>
+      </div>
+
+      <!-- Wide Architectural Signal Flow Schematic -->
+      <div class="flex-1 my-4 flex flex-col justify-center gap-5 fade-up delay-2">
+        <!-- Animated SVG Flow Line -->
+        <div class="w-full h-12 bg-obsidian rounded-lg px-4 flex items-center relative overflow-hidden">
+          <svg class="w-full h-full" viewBox="0 0 1000 48" preserveAspectRatio="none">
+            <line x1="20" y1="24" x2="940" y2="24" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+            <line x1="20" y1="24" x2="940" y2="24" stroke="#FF3B00" stroke-width="2.5" class="flow-line" />
+            <circle cx="20" cy="24" r="5" fill="#FF3B00" />
+            <circle cx="250" cy="24" r="4" fill="#FFFFFF" />
+            <circle cx="480" cy="24" r="4" fill="#FFFFFF" />
+            <circle cx="710" cy="24" r="4" fill="#0057FF" />
+            <!-- Single-ended termination marker -->
+            <rect x="936" y="14" width="8" height="20" fill="#FF3B00" rx="1" />
+          </svg>
+          <span class="absolute right-4 mono-label text-[10px] text-vermilion bg-obsidian pl-2">3,000 m TD — SINGLE-ENDED</span>
+        </div>
+
+        <!-- 5 Interactive Architecture Nodes -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <button type="button" class="arch-node active-node hairline-all rounded-lg p-4 bg-alabaster flex flex-col justify-between" data-arch="0">
+            <span>
+              <span class="block mono-label text-[10px] text-vermilion">NODE 01</span>
+              <span class="block font-display font-bold text-base mt-1">Control Room</span>
+            </span>
+            <span class="block text-xs text-muted mt-3 leading-relaxed">
+              FEBUS G2-R-8 rack unit, FOWell processing server, and Client A SCADA/DCS alarm integration.
+            </span>
+          </button>
+
+          <button type="button" class="arch-node hairline-all rounded-lg p-4 bg-alabaster flex flex-col justify-between" data-arch="1">
+            <span>
+              <span class="block mono-label text-[10px] text-muted">NODE 02</span>
+              <span class="block font-display font-bold text-base mt-1">Surface Lead-In</span>
+            </span>
+            <span class="block text-xs text-muted mt-3 leading-relaxed">
+              Armored single-mode optical cable routed via field junction boxes. Supports &gt;50 km reach in G2 mode.
+            </span>
+          </button>
+
+          <button type="button" class="arch-node hairline-all rounded-lg p-4 bg-alabaster flex flex-col justify-between" data-arch="2">
+            <span>
+              <span class="block mono-label text-[10px] text-muted">NODE 03</span>
+              <span class="block font-display font-bold text-base mt-1">Wellhead Penetrator</span>
+            </span>
+            <span class="block text-xs text-muted mt-3 leading-relaxed">
+              Pressure-rated optical feedthrough maintaining wellhead barrier integrity. 100% intrinsically safe.
+            </span>
+          </button>
+
+          <button type="button" class="arch-node hairline-all rounded-lg p-4 bg-alabaster flex flex-col justify-between" data-arch="3">
+            <span>
+              <span class="block mono-label text-[10px] text-cobalt">NODE 04</span>
+              <span class="block font-display font-bold text-base mt-1">Downhole FIMT</span>
+            </span>
+            <span id="fimtCardText" class="block text-xs text-muted mt-3 leading-relaxed">
+              Fiber-in-Metal-Tube (SMF) cemented behind casing—ideal for caprock leak &amp; geomechanical strain coupling.
+            </span>
+          </button>
+
+          <button type="button" class="arch-node hairline-all rounded-lg p-4 bg-ink text-alabaster flex flex-col justify-between" data-arch="4">
+            <span>
+              <span class="block mono-label text-[10px] text-vermilion">NODE 05 / 3,000 m TD</span>
+              <span class="block font-display font-bold text-base mt-1 text-white">Single-Ended Term.</span>
+            </span>
+            <span class="block text-xs text-white/75 mt-3 leading-relaxed">
+              <strong class="text-white">NO RETURN LOOP REQUIRED.</strong> Simple low-reflection termination at total depth eliminates turnaround splice risk.
+            </span>
+          </button>
+        </div>
+
+        <!-- Active Node Detail Strip -->
+        <div class="hairline-all rounded-lg bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span role="status" id="archDetailLabel" class="mono-label text-vermilion text-[10px]">SELECTED NODE — 01 / CONTROL ROOM</span>
+            <p id="archDetailText" class="text-sm text-ink mt-1">
+              Located in a safe-area control room. One FEBUS G2-R-8 unit connects to Well B1 on CH 1 while reserving CH 2–8 for additional CCS injectors, observation wells, or redundant fibers.
+            </p>
+          </div>
+          <div id="deployBadge" class="shrink-0 mono-label text-[10px] px-3 py-1.5 rounded bg-cobalt/10 text-cobalt font-semibold">
+            MODE: BEHIND-CASING CEMENTED
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mono-label text-[10px] text-muted">
+        <span>INTRINSICALLY SAFE PASSIVE OPTICAL PATH</span>
+        <span>HOVER OR CLICK NODES TO INSPECT SPECIFICATIONS</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 06 — INTERACTIVE WELL B1 SIMULATION (3,000 m CO2 INJECTOR)
+    ====================================================================== -->
+    <section class="slide" inert data-title="06 / Well B1 Simulation">
+      <div class="flex flex-wrap items-end justify-between gap-3 hairline-b pb-3">
+        <div>
+          <span class="reveal-mask">
+            <span class="reveal-item delay-1 mono-label text-vermilion">06 / SIMULATED TELEMETRY — WELL B1 (3,000 m)</span>
+          </span>
+          <h2 class="display-tight text-[clamp(1.6rem,3.1vw,2.5rem)] font-bold mt-1">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">Interactive CO<sub>2</sub> Injection &amp; Anomaly Simulation</span>
+            </span>
+          </h2>
+        </div>
+
+        <!-- 3-Scenario Interactive Switcher -->
+        <div class="flex flex-wrap items-center gap-1.5 fade-up delay-3">
+          <button class="scenario-btn arch-btn px-3.5 py-1.5 rounded-full border border-ink bg-ink text-alabaster mono-label text-[10px] cursor-pointer" data-scenario="normal">
+            1. NORMAL INJECTION
+          </button>
+          <button class="scenario-btn arch-btn px-3.5 py-1.5 rounded-full border border-hairline bg-white text-ink hover:border-cobalt mono-label text-[10px] cursor-pointer" data-scenario="leak">
+            2. CAPROCK LEAK ANOMALY
+          </button>
+          <button class="scenario-btn arch-btn px-3.5 py-1.5 rounded-full border border-hairline bg-white text-ink hover:border-vermilion mono-label text-[10px] cursor-pointer" data-scenario="shear">
+            3. CASING SHEAR / COMPACTION
+          </button>
+        </div>
+      </div>
+
+      <!-- Centerpiece Obsidian Telemetry Viewport -->
+      <div class="flex-1 my-3 bg-obsidian rounded-xl p-4 lg:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 text-white border border-ink/20 overflow-hidden fade-up delay-2">
+        <!-- Left: Vertical Animated Well B1 Schematic + Status -->
+        <div class="lg:col-span-4 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 pb-3 lg:pb-0 lg:pr-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="mono-label text-[10px] text-white/60">WELL B1 SCHEMATIC</span>
+            <span id="simStatusBadge" class="mono-label text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">STATUS: NOMINAL</span>
+          </div>
+
+          <div class="flex-1 min-h-[210px] relative">
+            <canvas id="wellSchematicCanvas" aria-hidden="true" class="deck-canvas w-full h-full block"></canvas>
+          </div>
+
+          <!-- Diagnostic Readout Box -->
+          <div id="simAlertBox" role="status" aria-atomic="true" class="mt-3 p-3 rounded-lg bg-white/[0.04] border border-white/10">
+            <div id="simAlertTitle" class="mono-label text-[10px] text-cobalt font-semibold">DIAGNOSTIC: NORMAL CO2 ENTRY</div>
+            <p id="simAlertText" class="text-xs text-white/80 mt-1 leading-relaxed">
+              Expected Joule-Thomson cooling across 2,750–3,000 m confirms uniform CO<sub>2</sub> placement. Caprock seal (2,500–2,750 m) and overburden remain stable.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Synchronized Depth Profiles (Temp & Strain) -->
+        <div class="lg:col-span-8 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-4">
+              <span class="mono-label text-[10px] text-cobalt flex items-center gap-1.5">
+                <span class="w-2.5 h-0.5 bg-cobalt inline-block"></span> TEMPERATURE (°C)
+              </span>
+              <span class="mono-label text-[10px] text-vermilion flex items-center gap-1.5">
+                <span class="w-2.5 h-0.5 bg-vermilion inline-block"></span> MECHANICAL STRAIN (µε)
+              </span>
+              <span class="mono-label text-[10px] text-white/40 flex items-center gap-1.5">
+                <span class="w-2.5 h-0.5 bg-white/30 inline-block"></span> BASELINE
+              </span>
+            </div>
+            <span class="mono-label text-[10px] text-white/50">DEPTH: 0 m → 3,000 m</span>
+          </div>
+
+          <div class="flex-1 min-h-[240px] relative">
+            <canvas id="wellProfilesCanvas" aria-hidden="true" class="deck-canvas w-full h-full block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mono-label text-[10px] text-muted">
+        <span>GEOLOGICAL ZONES: OVERBURDEN (0–2,500 m) | CAPROCK (2,500–2,750 m) | RESERVOIR (2,750–3,000 m)</span>
+        <span>SIMULTANEOUS T &amp; S SEPARATION</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 07 — CCS USE CASES & MMV VALUE FOR CLIENT A
+    ====================================================================== -->
+    <section class="slide" inert data-title="07 / CCS Use Cases">
+      <div class="flex items-end justify-between hairline-b pb-4">
+        <div>
+          <span class="reveal-mask">
+            <span class="reveal-item delay-1 mono-label text-vermilion">07 / OPERATIONAL VALUE FOR CLIENT A</span>
+          </span>
+          <h2 class="display-tight text-[clamp(1.8rem,3.5vw,3rem)] font-bold mt-1">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">CCS Use Cases &amp; Long-Term MMV</span>
+            </span>
+          </h2>
+        </div>
+        <span class="hidden sm:inline mono-label text-muted fade-up delay-3">STRICTLY DSTS CAPABILITIES</span>
+      </div>
+
+      <!-- 4-Column Editorial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 flex-1 my-5 border-t border-l border-hairline">
+        <!-- Card 1 -->
+        <article class="usecase-card p-6 border-r border-b border-hairline flex flex-col justify-between fade-up delay-1">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="mono-label text-cobalt font-semibold">USE CASE 01</span>
+              <span class="font-mono text-xs text-muted">°C</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink leading-snug">Injection Profiling</h3>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Continuously verifies where cold CO<sub>2</sub> enters the storage formation across perforated intervals (2,750–3,000 m) without halting injection or running wireline tools.
+            </p>
+          </div>
+          <div class="pt-4 mt-6 hairline-t mono-label text-[10px] text-ink">
+            OUTCOME: CONFIRMED CONFORMANCE
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="usecase-card p-6 border-r border-b border-hairline flex flex-col justify-between fade-up delay-2">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="mono-label text-cobalt font-semibold">USE CASE 02</span>
+              <span class="font-mono text-xs text-muted">°C / ΔT</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink leading-snug">Caprock &amp; Annulus Leak Detection</h3>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Detects subtle behind-casing thermal anomalies caused by Joule-Thomson cooling of escaping CO<sub>2</sub> across the primary caprock seal before fluids reach upper aquifers.
+            </p>
+          </div>
+          <div class="pt-4 mt-6 hairline-t mono-label text-[10px] text-ink">
+            OUTCOME: EARLY CONTAINMENT ALERT
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="usecase-card p-6 border-r border-b border-hairline flex flex-col justify-between fade-up delay-3">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="mono-label text-vermilion font-semibold">USE CASE 03</span>
+              <span class="font-mono text-xs text-muted">µε</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink leading-snug">Casing Integrity &amp; Compaction</h3>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Tracks continuous axial and shear strain along the wellbore to flag casing buckling, formation shear, and reservoir compaction over multi-decade storage lifecycles.
+            </p>
+          </div>
+          <div class="pt-4 mt-6 hairline-t mono-label text-[10px] text-ink">
+            OUTCOME: STRUCTURAL ASSURANCE
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="usecase-card p-6 border-r border-b border-hairline flex flex-col justify-between fade-up delay-4">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="mono-label text-ink font-semibold">USE CASE 04</span>
+              <span class="font-mono text-xs text-muted">24/7</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink leading-snug">Regulatory MMV Compliance</h3>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Delivers a continuous, non-intrusive 24/7 digital audit trail of wellbore thermal and mechanical state—supporting permitting, storage verification, and closure sign-off.
+            </p>
+          </div>
+          <div class="pt-4 mt-6 hairline-t mono-label text-[10px] text-ink">
+            OUTCOME: AUDITABLE MMV RECORD
+          </div>
+        </article>
+      </div>
+
+      <div class="flex items-center justify-between mono-label text-[10px] text-muted">
+        <span>DESIGNED FOR CLIENT A CCS PORTFOLIO</span>
+        <span>CONTINUOUS NON-INTRUSIVE MONITORING</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 08 — TECHNICAL SPECIFICATIONS (FEBUS G2-R PLATFORM)
+    ====================================================================== -->
+    <section class="slide" inert data-title="08 / Technical Specifications">
+      <div class="flex items-end justify-between hairline-b pb-3">
+        <div>
+          <span class="reveal-mask">
+            <span class="reveal-item delay-1 mono-label text-vermilion">08 / SPECIFICATION MATRIX</span>
+          </span>
+          <h2 class="display-tight text-[clamp(1.8rem,3.5vw,3rem)] font-bold mt-1">
+            <span class="reveal-mask">
+              <span class="reveal-item delay-2">FEBUS G2-R-8 Technical Specifications</span>
+            </span>
+          </h2>
+        </div>
+        <span class="mono-label text-muted fade-up delay-3">PLATFORM BENCHMARKS</span>
+      </div>
+
+      <!-- Swiss Typographic Specification Matrix -->
+      <div class="my-auto py-3 fade-up delay-2">
+        <div class="border-t border-ink">
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">SENSING TECHNOLOGY</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink">Brillouin Optical Time-Domain Reflectometry (DSTS — Simultaneous T &amp; S)</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">FIBER COMPATIBILITY</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink">Standard Single-Mode Fiber (SMF), Single-Ended</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">OPTICAL CHANNELS</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink">8-Channel Integrated Switch (FEBUS G2-R-8)</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">MEASUREMENT RANGE</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink tabular-nums">&gt; 50 km (G2 Mode: Simultaneous T+S) / &gt; 100 km (G1 Mode)</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">SPATIAL RESOLUTION</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink tabular-nums">1 m minimum</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">SAMPLING INTERVAL</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink tabular-nums">0.1 m minimum</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">REPEATABILITY</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink tabular-nums">0.1 °C (Temperature) / 2 µm/m (Strain)</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 py-2.5 hairline-b items-baseline">
+            <div class="sm:col-span-4 mono-label text-muted">DOWNHOLE SENSING ELEMENT</div>
+            <div class="sm:col-span-8 text-sm font-medium text-ink">100% Passive Glass Fiber (Zero Downhole Electronics)</div>
+          </div>
+        </div>
+
+        <p class="text-xs text-muted mt-4 leading-relaxed">
+          Specifications reflect the FEBUS G2-R platform. Confirm exact 8-channel switch cycle time and optical budget against the unit factory datasheet.
+        </p>
+      </div>
+
+      <!-- Closing Sign-off -->
+      <div class="hairline-t pt-3 flex flex-wrap items-center justify-between gap-2">
+        <span class="font-display font-bold text-sm tracking-tight text-ink">FEBUS G2-R-8 &nbsp;/&nbsp; CLIENT A &nbsp;/&nbsp; WELL B1</span>
+        <span class="mono-label text-[10px] text-vermilion">END OF PRESENTATION — STRICTLY DSTS</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MINIMAL BOTTOM EDITORIAL NAVIGATION BAR
+  ====================================================================== -->
+  <footer class="deck-footer h-[56px] w-full bg-alabaster hairline-t px-4 sm:px-8 flex items-center justify-between relative z-30">
+    <!-- Top Interactive Progress Hairline -->
+    <div class="absolute top-0 left-0 right-0 h-[2px] bg-hairline">
+      <div id="progressBar" class="h-full bg-vermilion transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+    </div>
+
+    <!-- Left: Slide Counter -->
+    <div class="flex items-center gap-3">
+      <span id="slideCounter" role="status" aria-atomic="true" class="mono-label text-ink font-semibold tabular-nums">01 / 08</span>
+      <span id="slideTitleDisplay" class="hidden md:inline mono-label text-muted text-[10px]">COVER</span>
+    </div>
+
+    <!-- Center: Direct Slide Jump Dots -->
+    <div id="navDots" class="flex items-center gap-1" role="group" aria-label="Jump to a slide">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Right: Prev / Next & Fullscreen -->
+    <div class="flex items-center gap-2">
+      <button id="prevBtn" class="arch-btn px-2.5 py-1.5 rounded border border-hairline hover:border-ink text-ink mono-label text-[10px] cursor-pointer" aria-label="Previous slide">
+        ← PREV
+      </button>
+      <button id="nextBtn" class="arch-btn px-2.5 py-1.5 rounded border border-ink bg-ink text-alabaster hover:bg-vermilion hover:border-vermilion mono-label text-[10px] cursor-pointer" aria-label="Next slide">
+        NEXT →
+      </button>
+      <button id="fullscreenBtn" aria-pressed="false" class="arch-btn hidden sm:inline-flex items-center justify-center w-8 h-8 rounded border border-hairline hover:border-ink text-ink cursor-pointer" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+</body>
+</html>
